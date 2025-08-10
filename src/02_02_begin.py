@@ -70,3 +70,17 @@ plot_file = os.path.join(plot_path, 'display_images.png')
 
 # Display a sample of training images with their labels and save the plot
 display_images(X_train, labels, y_train, save_path=plot_file)
+
+# Define a simple CNN model
+def create_simple_cnn_model():
+    model = Sequential([
+        Conv2D(32, (3, 3), activation='relu', input_shape=(32, 32, 3)),
+        MaxPooling2D((2, 2)),
+        Conv2D(64, (3, 3), activation='relu'),
+        MaxPooling2D((2, 2)),
+        Flatten(),
+        Dense(64, activation='relu'),
+        Dropout(0.5),
+        Dense(10, activation='softmax')
+    ])
+    return model
